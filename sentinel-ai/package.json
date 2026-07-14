@@ -1,0 +1,14 @@
+{
+  "name": "sentinel-ai-xdr",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SentinelAI XDR — Behavior Never Lies",
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "seed": "npm run seed --prefix server",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "dev:ai": "cd ai-service && python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload",
+    "build:client": "npm run build --prefix client"
+  }
+}

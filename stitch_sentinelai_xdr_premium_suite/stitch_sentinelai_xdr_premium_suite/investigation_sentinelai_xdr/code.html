@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Incident Investigation | SentinelAI XDR</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#c8a0f0",
+                        "inverse-on-surface": "#0a0e1a",
+                        "surface-container": "#141c2e",
+                        "outline-variant": "#2a3a48",
+                        "on-tertiary-container": "#e8d0ff",
+                        "on-secondary-fixed": "#0d1f2b",
+                        "surface-container-highest": "#202c42",
+                        "on-secondary": "#001f2e",
+                        "secondary-container": "#1a3a4e",
+                        "on-tertiary-fixed-variant": "#4d2a73",
+                        "on-secondary-fixed-variant": "#2a4a5e",
+                        "tertiary-container": "#3d2060",
+                        "on-tertiary-fixed": "#1a002e",
+                        "on-error": "#1a0000",
+                        "secondary-fixed-dim": "#88b4cc",
+                        "surface-container-lowest": "#0a0e1a",
+                        "on-primary": "#001f2e",
+                        "background": "#0a0e1a",
+                        "surface-container-high": "#1a2438",
+                        "on-primary-container": "#c8eaff",
+                        "secondary-fixed": "#c0d8e8",
+                        "primary-fixed": "#c8eaff",
+                        "primary-fixed-dim": "#7dd3fc",
+                        "surface-tint": "#7dd3fc",
+                        "on-primary-fixed": "#001f2e",
+                        "inverse-surface": "#e0e8f0",
+                        "error-container": "#3d1414",
+                        "on-surface-variant": "#a0b4c4",
+                        "outline": "#4a6070",
+                        "primary-container": "#0e4d6e",
+                        "on-tertiary": "#1a002e",
+                        "surface-container-low": "#111828",
+                        "on-primary-fixed-variant": "#004d73",
+                        "inverse-primary": "#0a4c6e",
+                        "secondary": "#88b4cc",
+                        "on-error-container": "#ffb3b3",
+                        "surface-bright": "#1a2438",
+                        "primary": "#7dd3fc",
+                        "on-background": "#e0e8f0",
+                        "tertiary-fixed-dim": "#c8a0f0",
+                        "surface-variant": "#1a2438",
+                        "surface-dim": "#0f1524",
+                        "tertiary-fixed": "#e8d0ff",
+                        "error": "#ff6b6b",
+                        "on-surface": "#e0e8f0",
+                        "on-secondary-container": "#c0d8e8",
+                        "surface": "#0f1524"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "display": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-panel {
+            background: rgba(15, 21, 36, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(125, 211, 252, 0.1);
+        }
+        .glass-panel-elevated {
+            background: rgba(15, 21, 36, 0.75);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(125, 211, 252, 0.15);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(125, 211, 252, 0.2); border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-surface overflow-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/60 backdrop-blur-lg border-b border-primary/10 shadow-[0_0_30px_rgba(125,211,252,0.05)] flex items-center justify-between px-6 h-16">
+<div class="flex items-center gap-4">
+<span class="text-xl font-bold tracking-tight text-primary">SentinelAI XDR</span>
+<div class="hidden md:flex items-center bg-surface-container-low px-3 py-1.5 rounded-full border border-primary/10 w-64">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full placeholder:text-on-surface-variant" placeholder="Global investigation..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-colors rounded-full active:scale-95">
+<span class="material-symbols-outlined">smart_toy</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-colors rounded-full active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-8 w-8 rounded-full border border-primary/20 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional security analyst profile picture, soft neon lighting, tech background, high-tech aesthetic to match a futuristic dark mode UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB28RGy7k6ir_qcN7SY4kTcOtaNEHgEamOe3LfFP6t1ef9rPZ_JkZpO7Gz4PAbl5M_z4_hBOH-qfoR8r9OJAzkQ9Rv16HR2tBTw8c6QxfpXnVfmCSzNFmS5lMbXHY9odJU4xZ5ij-2DwvOLzu-5RspQS0CofLCDtAyDf0CHVCJxBRVTyaM4C0xVcIH1scgQvVKvk2SGGicaO9UJCl-_wHcvorMEJwSxzVPI3OWg-98KvJbCqnjEE5AVTrPaagnlmMOgtjWTk0YwdQpM"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 z-40 bg-surface-container/60 backdrop-blur-2xl border-r border-primary/10 shadow-2xl flex flex-col pt-20 pb-6">
+<div class="px-4 mb-8">
+<h2 class="text-sm font-bold text-primary tracking-widest">SENTINELAI XDR</h2>
+<p class="text-[10px] text-on-surface-variant">Enterprise Shield Active</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-bright/50 py-3 px-4 flex items-center gap-3 transition-all active:translate-x-1" href="#">
+<span class="material-symbols-outlined">security</span>
+<span class="font-body text-sm">Threat Detection</span>
+</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-bright/50 py-3 px-4 flex items-center gap-3 transition-all active:translate-x-1" href="#">
+<span class="material-symbols-outlined">shield_lock</span>
+<span class="font-body text-sm">Honeytokens</span>
+</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-bright/50 py-3 px-4 flex items-center gap-3 transition-all active:translate-x-1" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-body text-sm">Behavior Analytics</span>
+</a>
+<a class="bg-primary/20 text-primary border-r-2 border-primary py-3 px-4 flex items-center gap-3 transition-all active:translate-x-1" href="#">
+<span class="material-symbols-outlined">emergency_home</span>
+<span class="font-body text-sm font-semibold">Incident Response</span>
+</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-bright/50 py-3 px-4 flex items-center gap-3 transition-all active:translate-x-1" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body text-sm">System Health</span>
+</a>
+</nav>
+<div class="px-4 pt-6 mt-6 border-t border-primary/5">
+<button class="w-full py-2 bg-primary/10 border border-primary/30 text-primary rounded-lg text-xs font-bold hover:bg-primary/20 transition-all active:scale-95">
+                Deploy New Agent
+            </button>
+<div class="mt-6 space-y-1">
+<a class="text-on-surface-variant hover:text-on-surface py-2 px-2 flex items-center gap-3 text-xs" href="#">
+<span class="material-symbols-outlined text-sm">settings</span>
+<span>Security Settings</span>
+</a>
+<a class="text-on-surface-variant hover:text-on-surface py-2 px-2 flex items-center gap-3 text-xs" href="#">
+<span class="material-symbols-outlined text-sm">help</span>
+<span>Support</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-64 pt-20 p-6 h-screen overflow-hidden flex flex-col gap-6">
+<!-- Header Case Info -->
+<div class="flex items-start justify-between">
+<div>
+<nav class="flex items-center gap-2 text-xs text-on-surface-variant mb-2">
+<span>Incidents</span>
+<span class="material-symbols-outlined text-[10px]">chevron_right</span>
+<span class="text-primary/70">CASE-9842-X</span>
+</nav>
+<h1 class="text-3xl font-bold tracking-tight text-on-surface flex items-center gap-3">
+                    Unusual Lateral Movement: Admin-4
+                    <span class="bg-error/10 text-error text-[10px] uppercase tracking-widest px-2 py-1 rounded border border-error/20">Critical Risk</span>
+</h1>
+<p class="text-on-surface-variant text-sm mt-1">Detected via Behavioral Analytics • Oct 24, 2023, 14:22:10 UTC</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="bg-surface-container hover:bg-surface-container-high px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 border border-outline/20 transition-all active:scale-95">
+<span class="material-symbols-outlined text-sm">share</span> Export
+                </button>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-2 transition-all active:scale-95">
+<span class="material-symbols-outlined text-sm">play_arrow</span> Execute Playbook
+                </button>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-6 flex-1 overflow-hidden">
+<!-- Left Column: AI & Stats -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-6 overflow-y-auto custom-scrollbar pr-2">
+<!-- AI Explanation Card -->
+<div class="glass-panel p-6 rounded-xl relative overflow-hidden">
+<div class="absolute -right-10 -top-10 opacity-10">
+<span class="material-symbols-outlined text-9xl text-primary" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<h3 class="font-bold text-sm text-primary tracking-wide">SENTINEL AI REASONING</h3>
+</div>
+<p class="text-sm leading-relaxed text-on-surface/90 italic">
+                        "The system observed an atypical authentication sequence from 'Admin-4' account. Specifically, multiple SMB share enumeration attempts occurred within 40ms, immediately followed by an RDP session to a restricted database server (DB-SEC-01). This pattern deviates 92% from the baseline profile of this user."
+                    </p>
+<div class="mt-4 pt-4 border-t border-primary/10 flex items-center justify-between text-[10px] uppercase font-bold text-primary/60">
+<span>Confidence: 98.4%</span>
+<span>Source: Neural Model X-4</span>
+</div>
+</div>
+<!-- Risk Factors Bento -->
+<div class="glass-panel p-6 rounded-xl">
+<h3 class="font-bold text-sm mb-4">Risk Factors</h3>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-3 bg-surface-container-low rounded-lg border border-primary/5">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error">warning</span>
+<div>
+<p class="text-xs font-bold">Privilege Escalation</p>
+<p class="text-[10px] text-on-surface-variant">Potential 'Golden Ticket' usage</p>
+</div>
+</div>
+<span class="text-xs font-mono text-error font-bold">High</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-container-low rounded-lg border border-primary/5">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">hub</span>
+<div>
+<p class="text-xs font-bold">Network Reach</p>
+<p class="text-[10px] text-on-surface-variant">Target is highly sensitive subnet</p>
+</div>
+</div>
+<span class="text-xs font-mono text-primary font-bold">Critical</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-container-low rounded-lg border border-primary/5">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary">history</span>
+<div>
+<p class="text-xs font-bold">Temporal Anomaly</p>
+<p class="text-[10px] text-on-surface-variant">Occurred during system maintenance</p>
+</div>
+</div>
+<span class="text-xs font-mono text-tertiary font-bold">Med</span>
+</div>
+</div>
+<!-- Mini Graph Placeholder -->
+<div class="mt-6 h-32 w-full rounded-lg bg-surface-container-highest relative overflow-hidden border border-outline-variant/30 flex items-end px-2 pb-2 gap-1">
+<div class="flex-1 bg-primary/20 h-[30%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary/30 h-[45%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary/40 h-[25%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary/60 h-[80%] rounded-t-sm"></div>
+<div class="flex-1 bg-error/50 h-[95%] rounded-t-sm animate-pulse"></div>
+<div class="absolute top-2 left-2 text-[8px] uppercase tracking-tighter text-on-surface-variant">Risk Momentum (24h)</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Evidence & Timeline -->
+<div class="col-span-12 lg:col-span-8 flex flex-col gap-6 overflow-hidden">
+<!-- Evidence Tabs -->
+<div class="glass-panel rounded-xl flex-1 flex flex-col overflow-hidden">
+<div class="px-6 py-4 border-b border-primary/10 flex items-center justify-between">
+<div class="flex gap-6 h-full">
+<button class="text-sm font-bold text-primary border-b-2 border-primary pb-4 -mb-[17px]">Timeline Logs</button>
+<button class="text-sm font-semibold text-on-surface-variant hover:text-on-surface transition-colors pb-4">SQL Queries</button>
+<button class="text-sm font-semibold text-on-surface-variant hover:text-on-surface transition-colors pb-4">File Diffs</button>
+<button class="text-sm font-semibold text-on-surface-variant hover:text-on-surface transition-colors pb-4">Network Flow</button>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-[10px] text-on-surface-variant uppercase font-bold">Filter:</span>
+<span class="bg-primary/10 text-primary px-2 py-0.5 rounded text-[10px] font-bold border border-primary/20">All Events</span>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-6">
+<!-- Timeline Item -->
+<div class="relative pl-8 before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-[-24px] before:w-[2px] before:bg-primary/10 last:before:hidden">
+<div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-surface-container border border-primary/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-xs text-primary">login</span>
+</div>
+<div class="glass-panel p-4 rounded-lg">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-bold text-on-surface">Successful Authentication via Kerberos</span>
+<span class="text-[10px] font-mono text-on-surface-variant">14:22:10.045</span>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded font-mono text-[11px] text-primary/80 border border-primary/5">
+                                    { "user": "Admin-4", "source_ip": "10.0.42.18", "auth_method": "RC4_HMAC_MD5", "ticket_id": "0x5A2E9F" }
+                                </div>
+</div>
+</div>
+<!-- Timeline Item -->
+<div class="relative pl-8 before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-[-24px] before:w-[2px] before:bg-primary/10 last:before:hidden">
+<div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-surface-container border border-error/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-xs text-error">security</span>
+</div>
+<div class="glass-panel p-4 rounded-lg border-l-2 border-l-error">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-bold text-error">Suspicious SMB Share Access Attempt</span>
+<span class="text-[10px] font-mono text-on-surface-variant">14:22:11.212</span>
+</div>
+<p class="text-xs text-on-surface-variant mb-2">Accessing <code class="bg-surface-container-highest px-1 rounded">\\FINANCE-SRV\C$\Backups\</code> without prior historical access.</p>
+<div class="flex gap-2">
+<span class="text-[9px] bg-error/10 text-error border border-error/20 px-2 py-0.5 rounded uppercase">T1039</span>
+<span class="text-[9px] bg-error/10 text-error border border-error/20 px-2 py-0.5 rounded uppercase">Data from Network Drive</span>
+</div>
+</div>
+</div>
+<!-- Timeline Item -->
+<div class="relative pl-8 before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-[-24px] before:w-[2px] before:bg-primary/10 last:before:hidden">
+<div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-surface-container border border-primary/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-xs text-primary">database</span>
+</div>
+<div class="glass-panel p-4 rounded-lg">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-bold text-on-surface">SQL Query Execution: Sensitive Table Scan</span>
+<span class="text-[10px] font-mono text-on-surface-variant">14:22:15.882</span>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded font-mono text-[11px] text-tertiary/90 border border-tertiary/5">
+                                    SELECT * FROM users_vault WHERE access_level &gt; 5; -- Potential Data Exfiltration
+                                </div>
+</div>
+</div>
+<!-- More Log Items... -->
+<div class="flex justify-center pt-2">
+<button class="text-[10px] font-bold text-primary uppercase tracking-widest hover:underline">Load 42 more events</button>
+</div>
+</div>
+</div>
+<!-- Bottom Action Bar -->
+<div class="glass-panel p-4 rounded-xl flex items-center justify-between border-t border-primary/20">
+<div class="flex items-center gap-4">
+<div class="flex -space-x-2">
+<div class="h-6 w-6 rounded-full border border-primary/50 bg-surface-container flex items-center justify-center text-[8px] font-bold">JD</div>
+<div class="h-6 w-6 rounded-full border border-primary/50 bg-surface-container flex items-center justify-center text-[8px] font-bold">MK</div>
+</div>
+<span class="text-[10px] text-on-surface-variant uppercase font-bold tracking-tight">2 Active Collaborators</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-4 py-2 bg-surface-container-high hover:bg-surface-bright text-on-surface text-xs font-bold rounded-lg border border-outline/10 transition-all active:scale-95">
+                            Generate Compliance Report
+                        </button>
+<button class="px-4 py-2 bg-error/10 hover:bg-error/20 text-error text-xs font-bold rounded-lg border border-error/20 transition-all active:scale-95">
+                            Close Case
+                        </button>
+<button class="px-4 py-2 bg-tertiary/10 hover:bg-tertiary/20 text-tertiary text-xs font-bold rounded-lg border border-tertiary/20 transition-all active:scale-95">
+                            Escalate
+                        </button>
+<button class="px-6 py-2 bg-primary text-on-primary text-xs font-bold rounded-lg shadow-[0_0_15px_rgba(125,211,252,0.3)] hover:brightness-110 transition-all active:scale-95">
+                            Approve Remediation
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Visual Polish: Ambient glow -->
+<div class="fixed top-[-10%] right-[-10%] w-[40%] h-[40%] bg-primary/5 blur-[120px] rounded-full pointer-events-none z-0"></div>
+<div class="fixed bottom-[-10%] left-[-10%] w-[30%] h-[30%] bg-tertiary/5 blur-[120px] rounded-full pointer-events-none z-0"></div>
+<script>
+        // Simple Micro-interaction for log highlighting
+        document.querySelectorAll('.glass-panel').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.borderColor = 'rgba(125, 211, 252, 0.3)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.borderColor = 'rgba(125, 211, 252, 0.1)';
+            });
+        });
+    </script>
+</body></html>

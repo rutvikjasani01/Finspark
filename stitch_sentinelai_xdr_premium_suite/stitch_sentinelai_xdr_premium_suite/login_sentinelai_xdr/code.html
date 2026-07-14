@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login | SentinelAI XDR</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#c8a0f0",
+                    "inverse-on-surface": "#0a0e1a",
+                    "surface-container": "#141c2e",
+                    "outline-variant": "#2a3a48",
+                    "on-tertiary-container": "#e8d0ff",
+                    "on-secondary-fixed": "#0d1f2b",
+                    "surface-container-highest": "#202c42",
+                    "on-secondary": "#001f2e",
+                    "secondary-container": "#1a3a4e",
+                    "on-tertiary-fixed-variant": "#4d2a73",
+                    "on-secondary-fixed-variant": "#2a4a5e",
+                    "tertiary-container": "#3d2060",
+                    "on-tertiary-fixed": "#1a002e",
+                    "on-error": "#1a0000",
+                    "secondary-fixed-dim": "#88b4cc",
+                    "surface-container-lowest": "#0a0e1a",
+                    "on-primary": "#001f2e",
+                    "background": "#0a0e1a",
+                    "surface-container-high": "#1a2438",
+                    "on-primary-container": "#c8eaff",
+                    "secondary-fixed": "#c0d8e8",
+                    "primary-fixed": "#c8eaff",
+                    "primary-fixed-dim": "#7dd3fc",
+                    "surface-tint": "#7dd3fc",
+                    "on-primary-fixed": "#001f2e",
+                    "inverse-surface": "#e0e8f0",
+                    "error-container": "#3d1414",
+                    "on-surface-variant": "#a0b4c4",
+                    "outline": "#4a6070",
+                    "primary-container": "#0e4d6e",
+                    "on-tertiary": "#1a002e",
+                    "surface-container-low": "#111828",
+                    "on-primary-fixed-variant": "#004d73",
+                    "inverse-primary": "#0a4c6e",
+                    "secondary": "#88b4cc",
+                    "on-error-container": "#ffb3b3",
+                    "surface-bright": "#1a2438",
+                    "primary": "#7dd3fc",
+                    "on-background": "#e0e8f0",
+                    "tertiary-fixed-dim": "#c8a0f0",
+                    "surface-variant": "#1a2438",
+                    "surface-dim": "#0f1524",
+                    "tertiary-fixed": "#e8d0ff",
+                    "error": "#ff6b6b",
+                    "on-surface": "#e0e8f0",
+                    "on-secondary-container": "#c0d8e8",
+                    "surface": "#0f1524"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.5rem",
+                    "lg": "1rem",
+                    "xl": "1.125rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "display": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #0a0e1a; }
+        .glass {
+            background: rgba(15, 21, 36, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(125, 211, 252, 0.1);
+        }
+        .cyber-grid {
+            background-image: 
+                linear-gradient(rgba(125, 211, 252, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(125, 211, 252, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .animated-gradient {
+            background: radial-gradient(circle at 50% 50%, rgba(125, 211, 252, 0.15), rgba(200, 160, 240, 0.1), transparent 70%);
+            animation: pulse 8s ease-in-out infinite alternate;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1) translate(-10%, -10%); }
+            100% { transform: scale(1.3) translate(10%, 10%); }
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center overflow-hidden">
+<!-- Ambient Background Elements -->
+<div class="fixed inset-0 cyber-grid opacity-30 pointer-events-none"></div>
+<div class="fixed inset-0 animated-gradient pointer-events-none"></div>
+<div class="fixed top-0 right-0 w-[500px] h-[500px] bg-primary/5 blur-[120px] rounded-full pointer-events-none"></div>
+<div class="fixed bottom-0 left-0 w-[500px] h-[500px] bg-tertiary/5 blur-[120px] rounded-full pointer-events-none"></div>
+<main class="relative z-10 w-full max-w-5xl px-6 grid md:grid-cols-2 gap-12 items-center">
+<!-- Left Column: Branding & Illustration -->
+<div class="hidden md:flex flex-col space-y-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center border border-primary/30">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<h1 class="text-2xl font-bold tracking-tight text-on-surface">SentinelAI <span class="text-primary">XDR</span></h1>
+</div>
+<div class="space-y-4">
+<h2 class="text-4xl font-extrabold text-on-surface leading-tight">
+                    Secure the <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-tertiary">New Perimeter</span>
+</h2>
+<p class="text-on-surface-variant text-lg leading-relaxed max-w-md">
+                    Enterprise-grade threat detection powered by autonomous intelligence. Real-time protection for your distributed workforce.
+                </p>
+</div>
+<!-- Illustration Container -->
+<div class="relative group">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary/20 to-tertiary/20 rounded-xl blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
+<div class="relative glass rounded-xl overflow-hidden aspect-video border border-primary/20">
+<img class="w-full h-full object-cover" data-alt="A futuristic cybersecurity command center interface with floating holographic 3D data visualizations of network nodes. The scene is bathed in a cinematic deep navy and ice-blue light, with subtle lavender glow highlights. Intricate circuitry lines glow faintly on the dark background surfaces, creating a sense of advanced artificial intelligence monitoring. High-end glassmorphism style with sharp focus and professional depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcXHPvwlyZZWabh4Vq2I5CAEkfwNuWac1twuh7b55NZ7Nvgw3wHNNwCdd0aCxw4tet5GawLiDazN3q8o2jvNwfICkq9ezJr4MtDEfsxRfw4a98R-g0vy6cz6s-y1ISXDG6TbThcnTFyfiEAXjaL1AV4XMq5Ii14zWJcmfaIGrxApB8z3trkbIDb2ogYgttz7IRRgBsGFJNsUFMK8KiFrgoI66p29pzXziv1qCM4e0rMHtdDVphc7Fv8gtK18z5Ex2y24fHDa-8gRiq"/>
+<!-- Floating Data Badge Overlay -->
+<div class="absolute bottom-4 left-4 right-4 flex justify-between items-center bg-surface-container/80 backdrop-blur px-4 py-3 rounded-lg border border-white/5">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="text-xs font-medium text-primary tracking-wider uppercase">Live Threat Map Active</span>
+</div>
+<span class="text-xs text-on-surface-variant">v2.4.0-alpha</span>
+</div>
+</div>
+</div>
+<!-- Badges -->
+<div class="flex gap-4">
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="text-xs font-semibold text-primary uppercase tracking-wider">Zero Trust Authentication</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-tertiary/10 border border-tertiary/20">
+<span class="material-symbols-outlined text-tertiary text-sm" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<span class="text-xs font-semibold text-tertiary uppercase tracking-wider">AI Protected</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Login Card -->
+<div class="w-full max-w-md mx-auto">
+<div class="glass rounded-xl p-8 md:p-10 shadow-2xl relative overflow-hidden">
+<!-- Subtle glow in card corner -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 blur-3xl pointer-events-none"></div>
+<div class="flex flex-col space-y-6">
+<div class="space-y-2">
+<h3 class="text-2xl font-bold text-on-surface">Terminal Login</h3>
+<p class="text-on-surface-variant text-sm">Please authenticate to access the Sentinel core.</p>
+</div>
+<form class="space-y-5" onsubmit="event.preventDefault();">
+<!-- Email Field -->
+<div class="space-y-2">
+<label class="text-xs font-semibold text-on-surface-variant uppercase tracking-widest ml-1" for="email">Email Address</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors">alternate_email</span>
+<input class="w-full bg-surface-container/50 border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary/20 rounded-lg py-3 pl-10 pr-4 text-on-surface placeholder:text-on-surface-variant/40 transition-all outline-none" id="email" placeholder="name@company.com" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-2">
+<div class="flex justify-between items-center px-1">
+<label class="text-xs font-semibold text-on-surface-variant uppercase tracking-widest" for="password">Secret Key</label>
+<a class="text-[10px] font-bold text-primary hover:text-primary-fixed-dim uppercase tracking-wider transition-colors" href="#">Recover Key?</a>
+</div>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors">lock</span>
+<input class="w-full bg-surface-container/50 border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary/20 rounded-lg py-3 pl-10 pr-4 text-on-surface placeholder:text-on-surface-variant/40 transition-all outline-none" id="password" placeholder="••••••••••••" type="password"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+</div>
+</div>
+<!-- Options -->
+<div class="flex items-center justify-between py-1">
+<label class="relative inline-flex items-center cursor-pointer group">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container border border-outline-variant rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[4px] after:left-[4px] after:bg-on-surface-variant peer-checked:after:bg-primary after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-primary/20 peer-checked:border-primary/50 transition-all"></div>
+<span class="ml-3 text-sm font-medium text-on-surface-variant group-hover:text-on-surface transition-colors">Remember Station</span>
+</label>
+</div>
+<!-- Login Button -->
+<button class="w-full group relative overflow-hidden bg-primary py-3.5 rounded-lg font-bold text-on-primary shadow-lg shadow-primary/20 hover:shadow-primary/40 active:scale-[0.98] transition-all" type="submit">
+<div class="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+<span class="relative flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-xl">login</span>
+                                AUTHORIZE ACCESS
+                            </span>
+</button>
+</form>
+<div class="relative py-4">
+<div class="absolute inset-0 flex items-center"><div class="w-full border-t border-outline-variant/30"></div></div>
+<div class="relative flex justify-center text-xs uppercase tracking-widest"><span class="bg-surface-container-high px-3 text-on-surface-variant/50 font-bold">Secure IDP</span></div>
+</div>
+<!-- SSO Options -->
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 transition-all">
+<img alt="Google" class="w-4 h-4 grayscale opacity-70 group-hover:grayscale-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOqAuVDOOuUzBmSM2uwXWpyd0hyKV1FfW7jtnOveGGvIxdOXU3jTKidYbIkk1mCe-oJzXnIOg8glLwvD2IhvgHD6W0eAUjUYXrr_Lovyhe0Va06kc6TJm24603kjZ7oeqyhAZqHVHSEMoKGZga9-H1RmNSa5W-BgeORmNArbkoFV1sdzkujmlQSAKEWbSse8Bntty7kuzJFcB0Bf7Yo67lmYM0WimvqTRMBrcAH6IO5XbPMVYlRsxytoqNT5TIzng4P49tpLwp_v1s"/>
+<span class="text-xs font-semibold text-on-surface">SSO</span>
+</button>
+<button class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 transition-all">
+<span class="material-symbols-outlined text-lg text-on-surface-variant">fingerprint</span>
+<span class="text-xs font-semibold text-on-surface">Biometric</span>
+</button>
+</div>
+</div>
+<!-- Card Footer Info -->
+<div class="mt-8 text-center">
+<p class="text-xs text-on-surface-variant flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">shield</span>
+                        Encrypted Connection (AES-256)
+                    </p>
+</div>
+</div>
+<p class="text-center mt-6 text-on-surface-variant/60 text-xs">
+                © 2024 SentinelAI Systems. All rights reserved.<br/>
+                Unauthorized access is strictly monitored and logged.
+            </p>
+</div>
+</main>
+<!-- Interactive Layer: Mouse Glow Follow -->
+<div class="fixed top-0 left-0 w-[600px] h-[600px] bg-primary/5 blur-[120px] rounded-full pointer-events-none -translate-x-1/2 -translate-y-1/2 opacity-0 transition-opacity duration-500 z-0" id="mouse-glow"></div>
+<script>
+        const glow = document.getElementById('mouse-glow');
+        window.addEventListener('mousemove', (e) => {
+            glow.style.opacity = '1';
+            glow.style.left = e.clientX + 'px';
+            glow.style.top = e.clientY + 'px';
+        });
+
+        // Subtle parallax on the illustration
+        const imgContainer = document.querySelector('.group');
+        if(imgContainer) {
+            window.addEventListener('mousemove', (e) => {
+                const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
+                const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
+                imgContainer.style.transform = `translate(${moveX}px, ${moveY}px)`;
+            });
+        }
+    </script>
+</body></html>

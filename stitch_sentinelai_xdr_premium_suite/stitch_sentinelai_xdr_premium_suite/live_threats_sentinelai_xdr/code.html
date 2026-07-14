@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SentinelAI XDR | Live Threat Detection</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#c8a0f0",
+                        "inverse-on-surface": "#0a0e1a",
+                        "surface-container": "#141c2e",
+                        "outline-variant": "#2a3a48",
+                        "on-tertiary-container": "#e8d0ff",
+                        "on-secondary-fixed": "#0d1f2b",
+                        "surface-container-highest": "#202c42",
+                        "on-secondary": "#001f2e",
+                        "secondary-container": "#1a3a4e",
+                        "on-tertiary-fixed-variant": "#4d2a73",
+                        "on-secondary-fixed-variant": "#2a4a5e",
+                        "tertiary-container": "#3d2060",
+                        "on-tertiary-fixed": "#1a002e",
+                        "on-error": "#1a0000",
+                        "secondary-fixed-dim": "#88b4cc",
+                        "surface-container-lowest": "#0a0e1a",
+                        "on-primary": "#001f2e",
+                        "background": "#0a0e1a",
+                        "surface-container-high": "#1a2438",
+                        "on-primary-container": "#c8eaff",
+                        "secondary-fixed": "#c0d8e8",
+                        "primary-fixed": "#c8eaff",
+                        "primary-fixed-dim": "#7dd3fc",
+                        "surface-tint": "#7dd3fc",
+                        "on-primary-fixed": "#001f2e",
+                        "inverse-surface": "#e0e8f0",
+                        "error-container": "#3d1414",
+                        "on-surface-variant": "#a0b4c4",
+                        "outline": "#4a6070",
+                        "primary-container": "#0e4d6e",
+                        "on-tertiary": "#1a002e",
+                        "surface-container-low": "#111828",
+                        "on-primary-fixed-variant": "#004d73",
+                        "inverse-primary": "#0a4c6e",
+                        "secondary": "#88b4cc",
+                        "on-error-container": "#ffb3b3",
+                        "surface-bright": "#1a2438",
+                        "primary": "#7dd3fc",
+                        "on-background": "#e0e8f0",
+                        "tertiary-fixed-dim": "#c8a0f0",
+                        "surface-variant": "#1a2438",
+                        "surface-dim": "#0f1524",
+                        "tertiary-fixed": "#e8d0ff",
+                        "error": "#ff6b6b",
+                        "on-surface": "#e0e8f0",
+                        "on-secondary-container": "#c0d8e8",
+                        "surface": "#0f1524"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "display": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        @keyframes pulse-red {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.4); }
+            50% { box-shadow: 0 0 15px 5px rgba(255, 107, 107, 0.2); }
+        }
+        @keyframes pulse-blue {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(125, 211, 252, 0.4); }
+            50% { box-shadow: 0 0 15px 5px rgba(125, 211, 252, 0.2); }
+        }
+        .pulse-red { animation: pulse-red 2s infinite; }
+        .pulse-blue { animation: pulse-blue 2s infinite; }
+        
+        .glass-panel {
+            background: rgba(15, 21, 36, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(125, 211, 252, 0.1);
+        }
+
+        .event-slide-in {
+            animation: slideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(125, 211, 252, 0.2);
+            border-radius: 10px;
+        }
+
+        .grid-bg {
+            background-image: radial-gradient(circle at 2px 2px, rgba(125, 211, 252, 0.05) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary/30 min-h-screen grid-bg">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/60 backdrop-blur-lg border-b border-primary/10 shadow-[0_0_30px_rgba(125,211,252,0.05)] flex items-center justify-between px-6 h-16">
+<div class="flex items-center gap-8">
+<h1 class="text-xl font-bold tracking-tight text-primary">SentinelAI XDR</h1>
+<div class="hidden md:flex items-center gap-6">
+<span class="text-primary font-semibold cursor-default">Threat Detection</span>
+<span class="text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-colors px-3 py-1 rounded cursor-pointer">Network Traffic</span>
+<span class="text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-colors px-3 py-1 rounded cursor-pointer">Endpoint Logs</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="bg-surface-container-low border border-outline/20 rounded-full pl-10 pr-4 py-1.5 text-sm focus:outline-none focus:border-primary/50 transition-all w-64" placeholder="Search events..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors active:scale-95">smart_toy</button>
+<div class="relative">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors active:scale-95">notifications</button>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full border border-surface"></span>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors active:scale-95">account_circle</button>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 z-40 bg-surface-container/60 backdrop-blur-2xl border-r border-primary/10 shadow-2xl flex flex-col pt-20 pb-6 hidden md:flex">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<div>
+<div class="text-lg font-headline font-bold text-primary">SentinelAI XDR</div>
+<div class="text-xs text-on-surface-variant">Enterprise Shield Active</div>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="bg-primary/20 text-primary border-r-2 border-primary py-3 px-6 flex items-center gap-3 transition-all" href="#">
+<span class="material-symbols-outlined">security</span>
+<span class="font-medium">Threat Detection</span>
+</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-bright/50 py-3 px-6 flex items-center gap-3 transition-all active:translate-x-1" href="#">
+<span class="material-symbols-outlined">shield_lock</span>
+<span>Honeytokens</span>
+</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-bright/50 py-3 px-6 flex items-center gap-3 transition-all active:translate-x-1" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span>Behavior Analytics</span>
+</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-bright/50 py-3 px-6 flex items-center gap-3 transition-all active:translate-x-1" href="#">
+<span class="material-symbols-outlined">emergency_home</span>
+<span>Incident Response</span>
+</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-bright/50 py-3 px-6 flex items-center gap-3 transition-all active:translate-x-1" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span>System Health</span>
+</a>
+</nav>
+<div class="px-6 mt-auto space-y-4">
+<button class="w-full bg-primary/10 border border-primary/30 text-primary py-2 rounded-lg font-medium hover:bg-primary/20 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add_circle</span>
+                Deploy New Agent
+            </button>
+<div class="space-y-1 pt-4 border-t border-outline/10">
+<a class="text-on-surface-variant hover:text-on-surface flex items-center gap-3 text-sm py-2" href="#">
+<span class="material-symbols-outlined text-lg">settings</span>
+                    Security Settings
+                </a>
+<a class="text-on-surface-variant hover:text-on-surface flex items-center gap-3 text-sm py-2" href="#">
+<span class="material-symbols-outlined text-lg">help</span>
+                    Support
+                </a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="md:ml-64 pt-24 px-6 pb-12 transition-all">
+<!-- Dashboard Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+<div>
+<h2 class="text-3xl font-bold tracking-tight text-on-surface flex items-center gap-3">
+                    Live Threat Stream
+                    <span class="flex h-3 w-3 relative">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-error opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-error"></span>
+</span>
+</h2>
+<p class="text-on-surface-variant mt-1">Real-time analysis of global infrastructure activity</p>
+</div>
+<div class="flex gap-4">
+<div class="glass-panel px-4 py-2 rounded-xl flex items-center gap-3">
+<div class="text-xs uppercase tracking-widest text-on-surface-variant">Global Risk</div>
+<div class="text-xl font-bold text-error">78.4</div>
+<div class="h-1.5 w-16 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-error" style="width: 78%"></div>
+</div>
+</div>
+<div class="glass-panel px-4 py-2 rounded-xl flex items-center gap-3">
+<div class="text-xs uppercase tracking-widest text-on-surface-variant">Active Nodes</div>
+<div class="text-xl font-bold text-primary">1,402</div>
+<div class="pulse-blue w-2 h-2 rounded-full bg-primary"></div>
+</div>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 h-[calc(100vh-18rem)]">
+<!-- Live Event Timeline (Large Column) -->
+<div class="lg:col-span-8 flex flex-col h-full overflow-hidden">
+<div class="glass-panel rounded-2xl flex-1 flex flex-col overflow-hidden">
+<div class="p-4 border-b border-outline/10 flex items-center justify-between bg-surface/40">
+<div class="flex items-center gap-4">
+<span class="text-sm font-semibold text-primary uppercase tracking-wider">Live Activity</span>
+<div class="flex gap-2">
+<span class="px-2 py-0.5 rounded bg-error/10 text-error text-[10px] font-bold border border-error/20">4 CRITICAL</span>
+<span class="px-2 py-0.5 rounded bg-primary/10 text-primary text-[10px] font-bold border border-primary/20">12 SECURE</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-1.5 hover:bg-surface-bright rounded transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined text-xl">filter_list</span>
+</button>
+<button class="p-1.5 hover:bg-surface-bright rounded transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined text-xl">pause_circle</span>
+</button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-3" id="event-stream">
+<!-- Events will be injected here via JS for demo -->
+</div>
+</div>
+</div>
+<!-- Side Panels (Right Column) -->
+<div class="lg:col-span-4 flex flex-col gap-6 h-full">
+<!-- Threat Origin Map -->
+<div class="glass-panel rounded-2xl p-5 flex flex-col relative overflow-hidden h-1/2">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-sm font-bold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">public</span>
+                            Geographic Hotspots
+                        </h3>
+</div>
+<div class="flex-1 rounded-xl relative overflow-hidden bg-surface-container-low border border-outline/10">
+<div class="w-full h-full bg-cover bg-center opacity-60" data-alt="A futuristic holographic world map showing cyber-attack paths as glowing neon red arcs connecting different continents. The base map is deep navy-black with glowing blue coastlines. Subtle data points and coordinate numbers are visible in the background, reinforcing the high-tech SentinelAI theme." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDBC2uIEallfPHTkyAEoa-RwnqjhgTczdpEhfVGSBe0zLrRNmEX11i3JaFF-M2ezaSt2n73bkHEX7DWc0aowGujNt2Y8TIWWyZzH9xYl6I89l3IuhHCz2Q1YLvaON1Z5f6SFUeKmkeBU1hvNmHbJF9EL0muMHOIeGCaD42dv1qFikxK6_Slq4ScKBf5rB2HRY5Tfzqxb4bgFOcAJtfUnNZvoL0i8Hpb7PC12lIx0IJVEvQQp8c-raseB5Bk9TXB6Y_G6Yk4-xuqZ1AE')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent pointer-events-none"></div>
+<div class="absolute bottom-3 left-3 flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-error pulse-red"></div>
+<span class="text-[10px] text-on-surface-variant font-medium">HIGH IMPACT: FRANKFURT</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<span class="text-[10px] text-on-surface-variant font-medium">ANOMALY: TOKYO</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Auto-Block Status & Stats -->
+<div class="glass-panel rounded-2xl p-5 flex flex-col h-1/2">
+<h3 class="text-sm font-bold text-on-surface flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">gpp_maybe</span>
+                        Automated Defense
+                    </h3>
+<div class="space-y-4">
+<div class="p-3 bg-primary/5 border border-primary/20 rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">shield_with_heart</span>
+</div>
+<div>
+<div class="text-sm font-bold text-on-surface">Auto-Block</div>
+<div class="text-[10px] text-primary">ACTIVE &amp; DEFENDING</div>
+</div>
+</div>
+<div class="w-12 h-6 bg-primary-container rounded-full relative flex items-center px-1">
+<div class="w-4 h-4 bg-primary rounded-full absolute right-1 shadow-sm"></div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="p-3 bg-surface-container-highest rounded-xl border border-outline/5">
+<div class="text-[10px] text-on-surface-variant uppercase tracking-tighter mb-1">Blocked IPs</div>
+<div class="text-lg font-bold text-on-surface">41,209</div>
+</div>
+<div class="p-3 bg-surface-container-highest rounded-xl border border-outline/5">
+<div class="text-[10px] text-on-surface-variant uppercase tracking-tighter mb-1">Honeytriggers</div>
+<div class="text-lg font-bold text-tertiary">842</div>
+</div>
+</div>
+<div class="flex-1 mt-2">
+<div class="text-[10px] text-on-surface-variant mb-2">INTELLIGENCE LOAD</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden flex">
+<div class="h-full bg-primary" style="width: 45%"></div>
+<div class="h-full bg-tertiary" style="width: 25%"></div>
+<div class="h-full bg-outline-variant" style="width: 30%"></div>
+</div>
+<div class="flex justify-between mt-1 text-[9px] text-on-surface-variant">
+<span>MODELS (45%)</span>
+<span>VULN (25%)</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Interaction Script -->
+<script>
+        const events = [
+            { id: 1, type: 'Login', source: 'Admin_X3', location: '192.168.1.45', severity: 'Info', risk: 12, time: '14:20:05', status: 'Authorized' },
+            { id: 2, type: 'DB Access', source: 'MySQL_Core', location: 'Internal_NET', severity: 'Warning', risk: 45, time: '14:19:58', status: 'Logged' },
+            { id: 3, type: 'Honeytoken', source: 'HR_Records_V2', location: '84.21.0.12', severity: 'Critical', risk: 98, time: '14:19:42', status: 'Auto-Blocked' },
+            { id: 4, type: 'Brute Force', source: 'SSH_Gateway', location: '202.14.99.1', severity: 'Critical', risk: 92, time: '14:19:30', status: 'Quarantined' },
+            { id: 5, type: 'File Upload', source: 'S3_Bucket_Prime', location: 'Dev_Node_7', severity: 'Info', risk: 08, time: '14:19:15', status: 'Scanned' }
+        ];
+
+        const container = document.getElementById('event-stream');
+        
+        function createEventRow(event) {
+            const severityColor = {
+                'Critical': 'text-error bg-error/10 border-error/20',
+                'Warning': 'text-tertiary bg-tertiary/10 border-tertiary/20',
+                'Info': 'text-primary bg-primary/10 border-primary/20'
+            };
+
+            const riskGradient = event.risk > 80 ? 'from-error to-error/50' : (event.risk > 40 ? 'from-tertiary to-tertiary/50' : 'from-primary to-primary/50');
+
+            const div = document.createElement('div');
+            div.className = 'event-slide-in glass-panel rounded-xl p-4 flex items-center gap-6 hover:bg-surface-bright/40 transition-all border-l-4 ' + 
+                           (event.severity === 'Critical' ? 'border-l-error' : (event.severity === 'Warning' ? 'border-l-tertiary' : 'border-l-primary'));
+            
+            div.innerHTML = `
+                <div class="w-16 text-xs text-on-surface-variant font-mono">${event.time}</div>
+                <div class="flex-1 grid grid-cols-4 items-center gap-4">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm ${event.severity === 'Critical' ? 'text-error' : 'text-on-surface-variant'}">${event.type === 'Login' ? 'login' : (event.type === 'DB Access' ? 'database' : (event.type === 'Honeytoken' ? 'bug_report' : 'security'))}</span>
+                        <span class="font-bold text-sm">${event.type}</span>
+                    </div>
+                    <div class="text-xs">
+                        <span class="text-on-surface-variant block uppercase tracking-tighter">Initiator</span>
+                        <span class="font-medium">${event.source}</span>
+                    </div>
+                    <div class="text-xs">
+                        <span class="text-on-surface-variant block uppercase tracking-tighter">Location</span>
+                        <span class="font-medium font-mono">${event.location}</span>
+                    </div>
+                    <div class="flex justify-end">
+                        <span class="px-3 py-1 rounded text-[10px] font-bold border uppercase tracking-wider ${severityColor[event.severity]}">${event.severity}</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 w-48 justify-end">
+                    <div class="flex flex-col items-end">
+                        <span class="text-[9px] text-on-surface-variant font-bold">RISK SCORE</span>
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold ${event.risk > 80 ? 'text-error' : 'text-on-surface'}">${event.risk}</span>
+                            <div class="h-1 w-12 bg-surface-container rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r ${riskGradient}" style="width: ${event.risk}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end">
+                        <span class="text-[9px] text-on-surface-variant font-bold">STATUS</span>
+                        <span class="text-[10px] font-bold ${event.status === 'Auto-Blocked' ? 'text-primary' : 'text-on-surface'}">${event.status}</span>
+                    </div>
+                </div>
+            `;
+            return div;
+        }
+
+        // Initialize with starting data
+        events.forEach(e => {
+            container.appendChild(createEventRow(e));
+        });
+
+        // Simulate live feed
+        setInterval(() => {
+            const types = ['Login', 'DB Access', 'Honeytoken', 'API Key Used', 'Syscall Failure'];
+            const severities = ['Critical', 'Warning', 'Info'];
+            const statuses = ['Authorized', 'Logged', 'Filtered', 'Auto-Blocked'];
+            
+            const newEvent = {
+                id: Date.now(),
+                type: types[Math.floor(Math.random() * types.length)],
+                source: 'User_' + Math.floor(Math.random() * 999),
+                location: '212.0.' + Math.floor(Math.random() * 255) + '.' + Math.floor(Math.random() * 255),
+                severity: severities[Math.floor(Math.random() * severities.length)],
+                risk: Math.floor(Math.random() * 100),
+                time: new Date().toTimeString().split(' ')[0],
+                status: statuses[Math.floor(Math.random() * statuses.length)]
+            };
+
+            const newRow = createEventRow(newEvent);
+            container.prepend(newRow);
+            
+            if(container.children.length > 20) {
+                container.removeChild(container.lastChild);
+            }
+        }, 3000);
+    </script>
+</body></html>
